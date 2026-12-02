@@ -6,6 +6,7 @@ en:
   skins:
     glitch:
       default: Default
+      classic: Classic
 cs:
   flavours:
     glitch:

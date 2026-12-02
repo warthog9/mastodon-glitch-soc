@@ -1,0 +1,242 @@
+// Classic skin: restores the glitch-soc / Mastodon 4.6 colour palette on
+// top of the current colour tokens.
+
+// The colour values below are taken from the 4.6 theme
+// (app/javascript/flavours/glitch/styles/mastodon/theme/ on stable-4.6).
+// They are written out as literal values rather than palette variables,
+// because the shared palette has since been changed.
+
+@use '@/flavours/glitch/styles/mastodon/tokens/theme/utils';
+
+// 4.6 palette
+$white: #fff;
+$black: #000;
+
+$grey-50: #f6f6f9;
+$grey-100: #eeedf3;
+$grey-200: #d7d6e1;
+$grey-300: #b2b1c8;
+$grey-400: #88a;
+$grey-500: #67678e;
+$grey-600: #535374;
+$grey-700: #44445f;
+$grey-800: #3a3a50;
+$grey-900: #21212c;
+$grey-950: #181820;
+
+$indigo-50: #f0f1ff;
+$indigo-100: #e0e3ff;
+$indigo-200: #c8cdfe;
+$indigo-300: #a5abfd;
+$indigo-400: #8280f9;
+$indigo-600: #6147e6;
+$indigo-700: #5638cc;
+$indigo-800: #48359c;
+$indigo-900: #3d317c;
+$indigo-950: #261e48;
+
+$red-50: #fef2f2;
+$red-100: #ffe2e2;
+$red-300: #ffa2a2;
+$red-700: #c10007;
+$red-800: #9f0712;
+$red-900: #82181a;
+$red-950: #460809;
+
+$yellow-50: #fffbeb;
+$yellow-100: #fef3c6;
+$yellow-400: #ffb900;
+$yellow-700: #bb4d00;
+$yellow-900: #7b3306;
+$yellow-950: #461901;
+
+$green-50: #f0fdf4;
+$green-100: #dcfce7;
+$green-200: #b9f8cf;
+$green-400: #05df72;
+$green-600: #00a63e;
+$green-700: #008236;
+$green-800: #016630;
+$green-900: #0d542b;
+$green-950: #032e15;
+
+@mixin dark {
+  // Base colours, used by tokens which did not exist in 4.6
+  --base-color-bg: #{$grey-950};
+  --base-color-bg-desktop: #{$grey-950};
+  --base-color-fg: #{$grey-100};
+  --base-color-fg-on-accent: #{$white};
+  --base-color-fg-accent: #{$indigo-300};
+  --base-color-bg-accent: #{$indigo-700};
+  --base-color-danger: #{$red-300};
+
+  /* TEXT TOKENS */
+
+  --color-text-primary: #{$grey-100};
+  --color-text-secondary: #{$grey-300};
+  --color-text-tertiary: #{$grey-400};
+  --color-text-inverted: #{$grey-950};
+  --color-text-brand: #{$indigo-300};
+  --color-text-on-brand-base: #{$white};
+  --color-text-brand-on-inverted: #{$indigo-600};
+  --color-text-on-overlay: #{$white};
+  --color-text-error: #{$red-300};
+  --color-text-on-error-base: #{$white};
+  --color-text-warning: #{$yellow-400};
+  --color-text-on-warning-base: #{$white};
+  --color-text-success: #{$green-400};
+  --color-text-on-success-base: #{$white};
+  --color-text-disabled: #{$grey-600};
+  --color-text-on-disabled: #{$grey-400};
+  --color-text-on-media: #{$white};
+  --color-text-status-links: color-mix(
+    in oklab,
+    var(--color-text-primary),
+    var(--color-text-secondary)
+  );
+
+  /* BACKGROUND TOKENS */
+
+  --color-bg-primary: #{$grey-950};
+  --color-bg-desktop: #{$grey-950};
+  --color-bg-secondary: #{$grey-900};
+  --color-bg-tertiary: #{$grey-800};
+  --color-bg-highlight: #{rgb(255 255 255 / 5%)};
+  --color-bg-highlight-solid: #{$grey-900};
+  --color-bg-inverted: #{$grey-50};
+  --color-bg-overlay: #{rgb(24 24 32 / 60%)};
+  --color-bg-disabled: #{$grey-700};
+  --color-bg-brand-base: #{$indigo-700};
+  --color-bg-brand-base-hover: #{$indigo-800};
+  --color-bg-brand-soft: #{$indigo-900};
+  --color-bg-brand-softest: #{$indigo-950};
+  --color-bg-error-base: #{$red-700};
+  --color-bg-error-base-hover: #{$red-800};
+  --color-bg-error-soft: #{$red-900};
+  --color-bg-error-softest: #{$red-950};
+  --color-bg-warning-base: #{$yellow-700};
+  --color-bg-warning-soft: #{$yellow-900};
+  --color-bg-warning-softest: #{$yellow-950};
+  --color-bg-success-base: #{$green-600};
+  --color-bg-success-soft: #{$green-900};
+  --color-bg-success-softest: #{$green-950};
+
+  /* BORDER TOKENS */
+
+  --color-border-primary: #{$grey-800};
+  --color-border-column: #{$grey-800};
+  --color-border-brand-soft: #{$indigo-800};
+  --color-border-error: #{$red-300};
+  --color-border-success-soft: #{$green-800};
+}
+
+@mixin dark-contrast {
+  --color-text-primary: #{$grey-50};
+  --color-text-status-links: var(--color-text-brand);
+  --color-bg-error-base: #{$red-800};
+  --color-border-primary: #{$grey-600};
+  --color-border-column: #{$grey-600};
+}
+
+@mixin light {
+  // Base colours, used by tokens which did not exist in 4.6
+  --base-color-bg: #{$white};
+  --base-color-bg-desktop: #{$grey-50};
+  --base-color-fg: #{$grey-950};
+  --base-color-fg-on-accent: #{$white};
+  --base-color-fg-accent: #{$indigo-700};
+  --base-color-bg-accent: #{$indigo-700};
+  --base-color-danger: #{$red-800};
+
+  /* TEXT TOKENS */
+
+  --color-text-primary: #{$grey-950};
+  --color-text-secondary: #{$grey-600};
+  --color-text-tertiary: #{$grey-500};
+  --color-text-inverted: #{$white};
+  --color-text-brand: #{$indigo-700};
+  --color-text-on-brand-base: #{$white};
+  --color-text-brand-on-inverted: #{$indigo-400};
+  --color-text-on-overlay: #{$white};
+  --color-text-error: #{$red-800};
+  --color-text-on-error-base: #{$white};
+  --color-text-warning: #{$yellow-700};
+  --color-text-on-warning-base: #{$white};
+  --color-text-success: #{$green-700};
+  --color-text-on-success-base: #{$white};
+  --color-text-disabled: #{$grey-300};
+  --color-text-on-disabled: #{$grey-200};
+  --color-text-on-media: #{$white};
+  --color-text-status-links: var(--color-text-brand);
+
+  /* BACKGROUND TOKENS */
+
+  --color-bg-primary: #{$white};
+  --color-bg-desktop: #{$grey-50};
+  --color-bg-secondary: #{$grey-50};
+  --color-bg-tertiary: #{$grey-100};
+  --color-bg-highlight: #{rgb(24 24 32 / 5%)};
+  --color-bg-highlight-solid: #{$grey-50};
+  --color-bg-inverted: #{$grey-950};
+  --color-bg-overlay: #{rgb(24 24 32 / 60%)};
+  --color-bg-disabled: #{$grey-400};
+  --color-bg-brand-base: #{$indigo-700};
+  --color-bg-brand-base-hover: #{$indigo-800};
+  --color-bg-brand-soft: #{$indigo-100};
+  --color-bg-brand-softest: #{$indigo-50};
+  --color-bg-error-base: #{$red-700};
+  --color-bg-error-base-hover: #{$red-800};
+  --color-bg-error-soft: #{$red-100};
+  --color-bg-error-softest: #{$red-50};
+  --color-bg-warning-base: #{$yellow-700};
+  --color-bg-warning-soft: #{$yellow-100};
+  --color-bg-warning-softest: #{$yellow-50};
+  --color-bg-success-base: #{$green-600};
+  --color-bg-success-soft: #{$green-100};
+  --color-bg-success-softest: #{$green-50};
+
+  /* BORDER TOKENS */
+
+  --color-border-primary: #{$grey-200};
+  --color-border-column: #{$grey-200};
+  --color-border-brand-soft: #{$indigo-200};
+  --color-border-error: #{$red-700};
+  --color-border-success-soft: #{$green-200};
+
+  /* SHADOW TOKENS */
+
+  --shadow-strength-primary: 30%;
+
+  /* RICH TEXT TOKENS */
+
+  --rich-text-container-color: rgb(255 216 231 / 100%);
+  --rich-text-text-color: rgb(114 47 83 / 100%);
+  --rich-text-decorations-color: rgb(255 175 212 / 100%);
+}
+
+@mixin light-contrast {
+  --color-text-primary: #{$black};
+  --color-text-secondary: #{$grey-800};
+  --color-text-tertiary: #{$grey-700};
+  --color-text-brand: #{$indigo-600};
+  --color-bg-error-base: #{$red-800};
+  --color-border-primary: #{$grey-300};
+  --color-border-column: #{$grey-300};
+}
+
+html[data-color-scheme='dark'],
+html:not([data-color-scheme]) {
+  @include dark;
+
+  @include utils.high-contrast {
+    @include dark-contrast;
+  }
+}
+
+html[data-color-scheme='light'] {
+  @include light;
+
+  @include utils.high-contrast {
+    @include light-contrast;
+  }
+}
