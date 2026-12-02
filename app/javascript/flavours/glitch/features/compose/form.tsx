@@ -29,6 +29,11 @@ import classes from './styles.module.scss';
 interface ComposeFormProps {
   autoFocus?: boolean;
   headless?: boolean;
+  /**
+   * Show the header (title and close button) even when `headless`,
+   * e.g. so that a reply in a docked composer can be cancelled
+   */
+  showHeader?: boolean;
   className?: string;
   noMinimize?: boolean;
   redirectOnSuccess?: boolean;
@@ -39,6 +44,7 @@ export const ComposeForm: React.FC<
 > = ({
   autoFocus,
   headless,
+  showHeader,
   className,
   noMinimize,
   redirectOnSuccess,
@@ -66,7 +72,9 @@ export const ComposeForm: React.FC<
         visibility === 'direct' && classes.background,
       )}
     >
-      {!headless && <ComposeFormHeader id={titleId} noMinimize={noMinimize} />}
+      {(!headless || showHeader) && (
+        <ComposeFormHeader id={titleId} noMinimize={noMinimize} />
+      )}
 
       <div className={classes.toolbar}>
         <ComposeVisibility className={classes.flexGrowWrap} />

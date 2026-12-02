@@ -43,3 +43,9 @@
       var(--space-1) 0 var(--space-2) 0 var(--color-bg-highlight);
   }
 }
+
+.composer {
+  // Size to its content, leaving room for a few lines of text
+  min-height: 240px;
+  border-radius: var(--radius-3);
+}

@@ -84,7 +84,7 @@ class LocalSettingsPage extends PureComponent {
           onChange={onChange}
         >
           <FormattedMessage id='settings.classic_layout' defaultMessage='Classic layout' />
-          <span className='hint'><FormattedMessage id='settings.classic_layout.hint' defaultMessage='Show the navigation on the right-hand side and, on wide screens, keep the composer docked on the left, as in previous versions' /></span>
+          <span className='hint'><FormattedMessage id='settings.classic_layout.hint' defaultMessage='Show the navigation on the right-hand side and, on wide screens, keep the composer docked on the left, as in previous versions. In the advanced interface, the composer is docked below New Post while the navigation panel is expanded' /></span>
         </LocalSettingsPageItem>
         <section>
           <h2><FormattedMessage id='settings.notifications_opts' defaultMessage='Notifications options' /></h2>

@@ -63,6 +63,11 @@ interface NavigationPanelProps {
   collapsed?: boolean;
   onToggleCollapsed?: () => void;
   shouldFocusToggleButtonRef?: React.RefObject<boolean>;
+  /**
+   * Content shown directly below the header when the panel is expanded
+   * and the user is signed in, e.g. a docked composer
+   */
+  children?: React.ReactNode;
 }
 
 export const NavigationPanel: React.FC<NavigationPanelProps> = (props) => {
@@ -93,6 +98,7 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
   multiColumn,
   onToggleCollapsed,
   shouldFocusToggleButtonRef,
+  children,
 }) => {
   const intl = useIntl();
   const { signedIn, permissions } = useIdentity();
@@ -148,6 +154,7 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
       />
       {signedIn && (
         <>
+          {children && <div className={classes.slot}>{children}</div>}
           {transientSingleColumn && <TransientSingleColumnCallout />}
           <ul className={classes.list}>
             {explore}

@@ -45,6 +45,10 @@ export const ColumnsArea: React.FC<{
     (state) => !!state.local_settings.get('classic_layout'),
   );
   const dockComposer = classicLayout && signedIn && !isNarrow;
+  // In the advanced interface there is only room for the docked composer
+  // when the navigation panel is expanded
+  const dockComposerMultiColumn =
+    classicLayout && signedIn && !isSidebarCollapsed;
 
   if (minimalShell) {
     return (
@@ -103,10 +107,14 @@ export const ColumnsArea: React.FC<{
           collapsed={isSidebarCollapsed}
           onToggleCollapsed={toggleIsCollapsed}
           shouldFocusToggleButtonRef={shouldFocusToggleButtonRef}
-        />
+        >
+          {dockComposerMultiColumn && (
+            <DockedComposer className={multiColClasses.composer} />
+          )}
+        </NavigationPanel>
       </div>
       {multiColScrollSensor.sensor}
-      <ComposeButton />
+      {!dockComposerMultiColumn && <ComposeButton />}
       <MultiColumnContent>{children}</MultiColumnContent>
     </main>
   );
