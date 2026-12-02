@@ -2,6 +2,7 @@ import { useCallback, useRef } from 'react';
 
 import classNames from 'classnames';
 
+import { DockedComposer } from '@/flavours/glitch/features/compose/docked';
 import { ComposeButton } from '@/flavours/glitch/features/compose/trigger';
 import { NavigationPanel } from '@/flavours/glitch/features/navigation_panel';
 import { MobileNavigation } from '@/flavours/glitch/features/navigation_panel/mobile_nav';
@@ -24,8 +25,9 @@ export const ColumnsArea: React.FC<{
   ref?: React.Ref<HTMLDivElement>;
 }> = ({ children, minimalShell, singleColumn, ref }) => {
   const isMobile = useBreakpoint('openable');
+  const isNarrow = useBreakpoint('full');
 
-  const { accountId } = useIdentity();
+  const { accountId, signedIn } = useIdentity();
   const shouldFocusToggleButtonRef = useRef(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useStorageState<boolean>(
     `navigation-sidebar-collapsed${singleColumn ? '' : '-multi-column'}`,
@@ -42,6 +44,7 @@ export const ColumnsArea: React.FC<{
   const classicLayout = useAppSelector(
     (state) => !!state.local_settings.get('classic_layout'),
   );
+  const dockComposer = classicLayout && signedIn && !isNarrow;
 
   if (minimalShell) {
     return (
@@ -73,7 +76,12 @@ export const ColumnsArea: React.FC<{
             shouldFocusToggleButtonRef={shouldFocusToggleButtonRef}
           />
         </div>
-        {isMobile ? <MobileNavigation /> : <ComposeButton />}
+        {dockComposer && (
+          <div className={classes.composerWrapper}>
+            <DockedComposer className={classes.composer} />
+          </div>
+        )}
+        {isMobile ? <MobileNavigation /> : !dockComposer && <ComposeButton />}
 
         <main className={classes.main}>{children}</main>
       </div>

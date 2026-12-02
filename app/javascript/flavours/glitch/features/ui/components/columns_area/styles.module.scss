@@ -48,6 +48,33 @@
       grid-row: 1;
     }
   }
+
+  // Wide enough to also show the docked composer on the left
+  @media (min-width: $no-gap-breakpoint) {
+    --columns-area-grid-columns: minmax(var(--main-navigation-width), 1fr)
+      minmax(0, var(--main-column-max-width)) minmax(var(--sidebar-width), 1fr);
+  }
+}
+
+.composerWrapper {
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--main-navigation-width);
+  height: 100dvh;
+  justify-self: end;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-top: var(--space-4);
+}
+
+.composer {
+  // Size to its content, like the previous docked composer, while leaving
+  // room for a few lines of text
+  min-height: 240px;
 }
 
 .rootMinimal {
