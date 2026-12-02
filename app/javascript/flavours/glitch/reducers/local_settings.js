@@ -13,6 +13,7 @@ const initialState = ImmutableMap({
   inline_preview_cards: true,
   tag_misleading_links: true,
   rewrite_mentions: 'no',
+  classic_layout: false,
   media     : ImmutableMap({
     letterbox        : true,
     fullwidth        : true,

@@ -8,6 +8,7 @@ import { MobileNavigation } from '@/flavours/glitch/features/navigation_panel/mo
 import { useScrollSensor } from '@/flavours/glitch/hooks/useScrollSensor';
 import { useStorageState } from '@/flavours/glitch/hooks/useStorage';
 import { useIdentity } from '@/flavours/glitch/identity_context';
+import { useAppSelector } from '@/flavours/glitch/store';
 import { Footer } from 'flavours/glitch/features/custom_homepage/components/footer';
 
 import { useBreakpoint } from '../../hooks/useBreakpoint';
@@ -38,6 +39,10 @@ export const ColumnsArea: React.FC<{
 
   const multiColScrollSensor = useScrollSensor();
 
+  const classicLayout = useAppSelector(
+    (state) => !!state.local_settings.get('classic_layout'),
+  );
+
   if (minimalShell) {
     return (
       <div ref={ref} className={classNames(classes.root, classes.rootMinimal)}>
@@ -55,7 +60,10 @@ export const ColumnsArea: React.FC<{
     return (
       <div
         ref={ref}
-        className={classes.root}
+        className={classNames(
+          classes.root,
+          classicLayout && classes.rootClassic,
+        )}
         data-collapsed={isSidebarCollapsed}
       >
         <div className={classes.navigationWrapper}>

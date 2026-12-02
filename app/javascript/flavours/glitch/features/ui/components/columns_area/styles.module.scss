@@ -27,6 +27,29 @@
   }
 }
 
+// Classic layout: navigation on the right-hand side of the main column
+.rootClassic {
+  @media (min-width: $mobile-menu-breakpoint) {
+    --columns-area-grid-columns: minmax(0, 1fr)
+      minmax(0, var(--main-column-max-width)) minmax(var(--sidebar-width), 1fr);
+
+    .navigationWrapper {
+      grid-column: 3;
+      grid-row: 1;
+      justify-self: start;
+
+      // Point the collapse/expand toggle towards the main column
+      :global(.rtl-flip) {
+        scale: calc(var(--text-x-direction) * -1) 1;
+      }
+    }
+
+    .main {
+      grid-row: 1;
+    }
+  }
+}
+
 .rootMinimal {
   // In `minimalShell` layout, no sidebar navigation is shown,
   // so we allow the column to shrink to 0

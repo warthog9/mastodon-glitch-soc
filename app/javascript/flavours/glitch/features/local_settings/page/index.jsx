@@ -77,6 +77,15 @@ class LocalSettingsPage extends PureComponent {
         >
           <FormattedMessage id='settings.rewrite_mentions' defaultMessage='Rewrite mentions in displayed statuses' />
         </LocalSettingsPageItem>
+        <LocalSettingsPageItem
+          settings={settings}
+          item={['classic_layout']}
+          id='mastodon-settings--classic_layout'
+          onChange={onChange}
+        >
+          <FormattedMessage id='settings.classic_layout' defaultMessage='Classic layout' />
+          <span className='hint'><FormattedMessage id='settings.classic_layout.hint' defaultMessage='Show the navigation on the right-hand side, as in previous versions' /></span>
+        </LocalSettingsPageItem>
         <section>
           <h2><FormattedMessage id='settings.notifications_opts' defaultMessage='Notifications options' /></h2>
           <LocalSettingsPageItem
